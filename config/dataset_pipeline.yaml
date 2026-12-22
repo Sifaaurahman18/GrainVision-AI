@@ -1,0 +1,41 @@
+# Konfigurasi pipeline dataset (audit + split). Semua nilai boleh diubah;
+# setiap perubahan tercatat di dataset_summary.json (audit_settings) dan split_manifest.json.
+
+audit:
+  image_extensions: [".jpg", ".jpeg", ".png", ".bmp"]
+  # Perceptual hash: hash_size 8 -> 64 bit. Ambang = jarak Hamming maksimum agar dua
+  # gambar dianggap "sangat mirip". Naikkan bila banyak near-duplicate lolos;
+  # turunkan bila duplicate_review.html menunjukkan banyak false positive.
+  phash_hash_size: 8
+  # 2026-12-22: diturunkan 6 -> 4. Pada grain-label v6 (tekstur butir padat) ambang 6 merantai
+  # seluruh 4136 gambar menjadi 1 kelompok; ambang 0-4 stabil (14-16 kelompok).
+  phash_threshold: 4
+  # Bandingkan juga terhadap rotasi 90/180/270 dan flip (augmentasi umum Roboflow).
+  phash_dihedral: true
+  # Toleransi bbox keluar batas gambar (piksel) sebelum dianggap error.
+  bbox_tolerance_px: 1.0
+  # bbox dengan sisi lebih kecil dari ini diberi warning tiny_box.
+  min_box_side_px: 2.0
+  max_image_pixels: 64000000
+  # Kelompokkan file Roboflow "<nama>_jpg.rf.<hash>.jpg" yang berasal dari gambar sumber sama.
+  group_by_roboflow_stem: true
+
+split:
+  name: v0
+  ratios: [0.70, 0.15, 0.15]   # train, val, test
+  seed: 42
+  sources: []                  # kosong = semua sumber yang sudah diaudit
+  # Status label yang boleh masuk split. 'unverified' diizinkan untuk eksperimen awal;
+  # laporan split akan memberi peringatan jelas.
+  include_statuses: [verified, unverified]
+  # Gambar yang berisi label quarantined/excluded/unmapped: buang gambarnya
+  # (exclude_image, disarankan) agar objek itu tidak dipelajari sebagai "latar".
+  non_included_label_policy: exclude_image
+  invalid_annotation_policy: exclude_image
+  include_background_images: true
+  leave_source_out: null       # mis. "paddy-labelling/grain-label" untuk uji lintas sumber
+  max_class_share_deviation: 0.10
+
+import:
+  max_zip_uncompressed_bytes: 8589934592   # 8 GiB
+  max_zip_members: 300000

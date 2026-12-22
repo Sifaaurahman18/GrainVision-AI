@@ -1,0 +1,52 @@
+# --- Data & model artefacts (never commit) ---
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/README.md
+models/**
+!models/.gitkeep
+!models/README.md
+reports/generated/
+ml/experiments/runs/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.zip
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- Database (local) ---
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+.vite/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# --- Laporan hasil audit/split (dibuat ulang oleh `python -m ml.dataset audit|split`; besar & memuat path lokal) ---
+reports/dataset_audit/
+reports/dataset_split/

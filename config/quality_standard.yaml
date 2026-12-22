@@ -1,0 +1,40 @@
+# Konfigurasi ambang mutu fisik gabah.
+#
+# PENTING:
+# - Nilai ambang SENGAJA dikosongkan (null). Isi HANYA dari teks resmi SNI 224:2023
+#   (atau revisinya) yang sudah Anda baca langsung, dan catat halaman/tabelnya.
+# - Selama ada ambang yang null, aplikasi TIDAK akan menampilkan kelas mutu,
+#   hanya persentase komponen berbasis berat.
+# - Laporan aplikasi BUKAN sertifikat SNI dan BUKAN hasil uji laboratorium resmi.
+
+standard:
+  code: "SNI 224:2023"
+  title: "Gabah"
+  verified_by: null        # nama orang yang menyalin nilai dari dokumen resmi
+  verified_at: null        # tanggal (YYYY-MM-DD)
+  source_reference: null   # mis. "Tabel X, halaman Y"
+
+# Parameter yang dihitung dari penimbangan: (berat komponen / berat total) x 100%
+parameters:
+  - key: moisture_content
+    label: "Kadar air"
+    unit: "%"
+    source: "alat ukur kadar air"   # bukan prediksi visual
+  - key: empty_grain
+    label: "Butir gabah hampa"
+    unit: "% (b/b)"
+  - key: damaged_grain
+    label: "Butir gabah rusak"
+    unit: "% (b/b)"
+  - key: foreign_material
+    label: "Benda asing"
+    unit: "% (b/b)"
+
+# Kelas mutu: setiap ambang = nilai maksimum yang diizinkan. Isi dari dokumen resmi.
+grades: []
+#  - name: "Mutu I"
+#    max:
+#      moisture_content: null
+#      empty_grain: null
+#      damaged_grain: null
+#      foreign_material: null

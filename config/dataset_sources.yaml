@@ -1,0 +1,47 @@
+# Registri sumber dataset. Isi 'license' PERSIS seperti tertulis di halaman dataset,
+# lalu set license_verified: true setelah Anda memeriksanya sendiri.
+# 'version' = nomor versi Roboflow yang dipakai (folder data/external/<slug>/v<version>/).
+# Kosongkan (null) bila hanya ada satu versi yang diimpor.
+
+sources:
+  - id: daton-comdi/paddy-grading-system
+    url: https://universe.roboflow.com/daton-comdi/paddy-grading-system
+    roboflow: {workspace: daton-comdi, project: paddy-grading-system}
+    version: null
+    license: null
+    license_verified: false
+    attribution: null
+    notes: >
+      Kandidat dari brief. Tidak muncul di hasil pencarian web (2026-12-19);
+      mungkin privat, dihapus, atau berganti nama. Verifikasi di browser.
+
+  - id: paddy-labelling/grain-label
+    url: https://universe.roboflow.com/paddy-labelling/grain-label
+    roboflow: {workspace: paddy-labelling, project: grain-label}
+    version: 6
+    license: "CC BY 4.0"        # dari README.roboflow.txt di ZIP; belum dicocokkan dengan halaman web
+    license_verified: false
+    attribution: "Grain label v6 (2025-05-15), paddy-labelling, Roboflow Universe, CC BY 4.0, https://universe.roboflow.com/paddy-labelling/grain-label"
+    notes: >
+      Kandidat dari brief. Cuplikan hasil pencarian (belum diverifikasi) menyebut kelas
+      Broken grain, Discoloured Grain, Empty Shell dan lisensi CC BY 4.0.
+
+  - id: paddy-labelling/my-first-project-a4alr
+    url: https://universe.roboflow.com/paddy-labelling/my-first-project-a4alr
+    roboflow: {workspace: paddy-labelling, project: my-first-project-a4alr}
+    version: null
+    license: null
+    license_verified: false
+    attribution: null
+    notes: Kandidat dari brief. Belum ada informasi apa pun.
+
+  - id: paddy-labelling/combined-hojnm
+    url: https://universe.roboflow.com/paddy-labelling/combined-hojnm
+    roboflow: {workspace: paddy-labelling, project: combined-hojnm}
+    version: null
+    license: null
+    license_verified: false
+    attribution: null
+    notes: >
+      OPSIONAL, ditemukan saat riset Phase 0. Workspace sama dengan grain-label; namanya
+      mengisyaratkan gabungan proyek lain -> audit wajib memeriksa duplikasi lintas sumber.

@@ -1,0 +1,13 @@
+# Hasil peninjauan manual kelompok duplikat (lihat reports/dataset_audit/duplicate_review.html).
+#
+# Cantumkan HANYA pasangan pHash yang sudah Anda lihat sendiri dan ternyata BUKAN duplikat
+# (false positive). Pasangan ini tidak lagi digabung menjadi satu kelompok saat split.
+# Duplikat SHA-256 (file identik) dan nama asal Roboflow yang sama tidak dapat di-override.
+
+not_duplicate_pairs: []
+#  - images:
+#      - "paddy-labelling/grain-label:train/images/a.jpg"
+#      - "paddy-labelling/grain-label:valid/images/b.jpg"
+#    reviewed_by: "nama"
+#    reviewed_at: "2026-12-20"
+#    note: "Butir berbeda, hanya latar sama."

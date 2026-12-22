@@ -1,0 +1,90 @@
+# Pemetaan label sumber -> kelas kanonik GrainVision.
+#
+# Status per label asli (dicocokkan PERSIS, case-sensitive, per sumber):
+#   verified     : sudah diperiksa visual pada sampel gambar; wajib verified_by & verified_at.
+#   unverified   : pemetaan sementara (hipotesis). Boleh untuk eksperimen, bukan klaim performa.
+#   quarantined  : ditahan, makna objek belum jelas. Tidak dipakai. Wajib reason.
+#   excluded     : sengaja tidak dipakai (bukan objek target / label teknis). Wajib reason.
+# Label yang ditemukan di data tetapi tidak tercantum di sini otomatis berstatus 'unmapped'.
+#
+# Setiap perubahan WAJIB dicatat di 'changelog'. Audit mencatat SHA-256 file ini, dan split
+# menolak berjalan bila file berubah sejak audit terakhir.
+
+canonical_classes:
+  normal_grain:
+    id: 0
+    definition: >
+      Butir gabah (padi berkulit/bersekam) utuh dan bernas, warna sekam normal sesuai
+      varietas, tanpa kerusakan fisik yang terlihat.
+  empty_grain:
+    id: 1
+    definition: >
+      Butir gabah hampa: sekam utuh tetapi tidak berisi atau berisi sangat sedikit (tampak pipih/
+      ringan). BUKAN pecahan sekam lepas (itu benda asing organik).
+  damaged_discolored_grain:
+    id: 2
+    definition: >
+      Butir gabah dengan kerusakan fisik (retak, patah, berlubang serangga, berjamur) ATAU
+      perubahan warna sekam yang jelas (kuning/coklat/hitam di luar warna varietas).
+      Gabungan sementara; anotasi baru sebaiknya menyimpan sub-atribut damaged/discolored.
+  foreign_material:
+    id: 3
+    definition: >
+      Benda selain butir gabah: organik (jerami, sekam lepas, biji gulma, malai) maupun
+      anorganik (batu, tanah, kerikil, plastik, logam). Pemisahan organik/anorganik ditunda
+      sampai ada data yang cukup.
+
+sources:
+  paddy-labelling/grain-label:
+    "Empty Shell":
+      status: unverified
+      canonical: empty_grain
+      reason: >
+        Nama dari cuplikan hasil pencarian. Perlu dicek apakah objeknya gabah hampa utuh
+        atau pecahan sekam (jika pecahan sekam -> foreign_material atau excluded).
+    "Discoloured Grain":
+      status: unverified
+      canonical: damaged_discolored_grain
+      reason: >
+        Perlu dicek bahwa objeknya gabah berkulit, bukan beras sosoh, dan definisi
+        'discoloured' sejalan dengan kelas kanonik.
+    "Broken grain":
+      status: quarantined
+      candidate_canonical: damaged_discolored_grain
+      reason: >
+        Belum diketahui apakah ini gabah patah atau beras patah/menir. Beras bukan objek
+        pipeline gabah. Dikarantina sampai diperiksa visual.
+
+  paddy-labelling/combined-hojnm:
+    "Empty Shell":
+      status: unverified
+      canonical: empty_grain
+      reason: Sama dengan grain-label; perlu verifikasi visual.
+    "Discoloured Grain":
+      status: unverified
+      canonical: damaged_discolored_grain
+      reason: Sama dengan grain-label; perlu verifikasi visual.
+    "Broken grain":
+      status: quarantined
+      candidate_canonical: damaged_discolored_grain
+      reason: Gabah atau beras belum jelas. Dikarantina.
+    "grain":
+      status: unverified
+      canonical: normal_grain
+      reason: Pastikan objeknya gabah berkulit utuh, bukan beras.
+    "Foreign Matter":
+      status: unverified
+      canonical: foreign_material
+      reason: >
+        Boleh digabung sementara bila definisi dan kualitas anotasi konsisten; periksa sampel
+        apakah mencakup organik dan anorganik.
+
+  daton-comdi/paddy-grading-system: {}
+  paddy-labelling/my-first-project-a4alr: {}
+
+changelog:
+  - date: 2026-12-19
+    author: Claude (Phase 0.5)
+    change: >
+      Versi awal. Semua pemetaan unverified/quarantined berdasarkan nama kelas dari cuplikan
+      hasil pencarian; belum ada pemeriksaan visual.

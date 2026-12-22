@@ -1,0 +1,9 @@
+# Dependensi Phase 0.5 (audit dataset). TIDAK memerlukan PyTorch.
+# Lisensi: Pillow (MIT-CMU/HPND), ImageHash (BSD-2), NumPy (BSD-3), PyYAML (MIT), python-dotenv (BSD-3)
+pillow>=10.0
+ImageHash>=4.3
+numpy>=1.24
+PyYAML>=6.0
+python-dotenv>=1.0
+# Opsional: hanya untuk perintah `download` (Apache-2.0). Metode manual tidak memerlukannya.
+roboflow>=1.1
